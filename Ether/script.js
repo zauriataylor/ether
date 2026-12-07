@@ -38,7 +38,7 @@ const curModel = () => S.models.find(m => m.id === S.model);
 
 // Shared UI helpers
 function toast(m) { const t = $('#tt'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
-function chips(list, cur, act) { return `<div class="chips">${list.map(x => { const v = Array.isArray(x) ? x[0] : x, l = Array.isArray(x) ? x[1] : x; return `<button class="chip${v === cur ? ' on' : ''}" data-act="${act}" data-v="${esc(v)}">${l}</button>`; }).join('')}</div>`; }
+function chips(list, cur, act) { return `<div class="chips">${list.map(x => { const v = Array.isArray(x) ? x[0] : x, l = Array.isArray(x) ? x[1] : x; return `<button class="chip${S.scan ? ' on' : ''}" data-act="scan" aria-pressed="${S.scan}">${S.scan ? 'TURN OFF BLUE LINE' : 'TURN ON BLUE LINE'}</button>`; }).join('')}</div>`; }
 
 // Model preview and shopping links
 const pinsOf = id => S.pins[id] || DEF[id] || [];
