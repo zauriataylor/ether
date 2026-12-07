@@ -27,7 +27,7 @@ const BD = 'assets/images/collage-background.jpg';
 // Application state
 const S = { cp: ld('pieces', []), cv: ld('cv', [{ id: 'k1', x: 27, y: 30, w: 34, r: -5, z: 1 }, { id: 'k5', x: 72, y: 32, w: 32, r: 3, z: 2 }, { id: 'k4', x: 50, y: 79, w: 38, r: 0, z: 3 }]), sel: -1, bd: ld('bd', true), raw: null, cut: null,
     model: ld('model', ''), models: ld('models', []), pins: ld('pins', {}), lc: {}, tag: '', pm: false, px: false,
-    fp: null, slide: 0, scan: ld('scan', false) };
+    fp: null, slide: 0, scan: false };
 if (!Array.isArray(S.cv)) S.cv = [];
 if (!Array.isArray(S.cp)) S.cp = [];
 if (!Array.isArray(S.models)) S.models = [];
@@ -527,7 +527,7 @@ function startRain() {
 startRain();
 
 // Glitch layer
-let FX = ld('fx', true);
+let FX = false;
 const reduceMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function applyFx() {
     document.documentElement.dataset.fx = FX ? 'on' : 'off';
